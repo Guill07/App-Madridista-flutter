@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../screens/detalles_screen.dart';
 import '../screens/home_screen.dart';
+import '../screens/info_screen.dart';
 import '../screens/plantilla_screen.dart';
 
 class AppRoutes {
@@ -13,5 +14,6 @@ class AppRoutes {
     home: (context) => const HomeScreen(),
     detalles: (context) => const DetallesScreen(),
     plantilla: (context) => const PlantillaScreen(),
+    info: (context) => const InfoScreen(),
   };
 }
