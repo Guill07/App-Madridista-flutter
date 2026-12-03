@@ -30,7 +30,7 @@ class _HomeScreenState extends State<HomeScreen> {
           IconButton(
             icon: const Icon(Icons.groups),
             tooltip: 'Plantilla',
-            onPressed: () => Navigator.pushNamed(context, AppRoutes.plantilla),
+            onPressed: () => Navigator.pushNamed(context, '/plantilla'),
           ),
           IconButton(
             icon: const Icon(Icons.info_outline),
