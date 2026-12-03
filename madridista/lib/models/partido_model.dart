@@ -16,10 +16,11 @@ class Partido {
   });
 
   factory Partido.fromJson(Map<String, dynamic> json) {
-    final local = json['strHomeTeam'] ?? 'Real Madrid';
-    final visita = json['strAwayTeam'] ?? 'Rival';
+    final local = json['strHomeTeam']?.toString() ?? 'Real Madrid';
+    final visita = json['strAwayTeam']?.toString() ?? 'Rival';
     final golesLocal = json['intHomeScore'];
     final golesVisita = json['intAwayScore'];
+    final desc = json['strDescriptionEN']?.toString() ?? '';
 
     final marcador = (golesLocal != null && golesVisita != null)
         ? '$golesLocal - $golesVisita'
@@ -30,10 +31,8 @@ class Partido {
       titulo: '$local vs $visita',
       fecha: json['dateEvent']?.toString() ?? 'Sin fecha',
       resultado: marcador,
-      descripcion: json['strDescriptionEN']?.toString().isNotEmpty == true
-          ? json['strDescriptionEN']
-          : 'Partido oficial del Real Madrid.',
-      thumb: json['strThumb'],
+      descripcion: desc.isNotEmpty ? desc : 'Partido oficial del Real Madrid.',
+      thumb: json['strThumb']?.toString(),
     );
   }
 }

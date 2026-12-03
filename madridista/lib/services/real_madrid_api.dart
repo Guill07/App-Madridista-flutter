@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../models/partido_model.dart';
@@ -17,33 +16,47 @@ class RealMadridApi {
     final List<Partido> partidos = [];
 
     if (resUltimos.statusCode == 200) {
-      final data = jsonDecode(resUltimos.body);
-      final List lista = data['results'] ?? [];
-      for (var item in lista) {
-        partidos.add(Partido.fromJson(item));
+      final data = jsonDecode(resUltimos.body) as Map<String, dynamic>;
+      final lista = data['results'];
+      if (lista is List) {
+        for (final item in lista) {
+          if (item is Map) {
+            partidos.add(Partido.fromJson(Map<String, dynamic>.from(item)));
+          }
+        }
       }
     }
 
     if (resProximos.statusCode == 200) {
-      final data = jsonDecode(resProximos.body);
-      final List lista = data['events'] ?? [];
-      for (var item in lista) {
-        partidos.add(Partido.fromJson(item));
+      final data = jsonDecode(resProximos.body) as Map<String, dynamic>;
+      final lista = data['events'];
+      if (lista is List) {
+        for (final item in lista) {
+          if (item is Map) {
+            partidos.add(Partido.fromJson(Map<String, dynamic>.from(item)));
+          }
+        }
       }
     }
 
     return partidos;
   }
 
-  Future<List>> obtenerJugadores() async {
+  Future<List<Map<String, dynamic>>> obtenerJugadores() async {
     final url = Uri.parse('$_baseUrl/lookup_all_players.php?id=$_teamId');
     final res = await http.get(url);
 
     if (res.statusCode == 200) {
-      final data = jsonDecode(res.body);
-      final List lista = data['player'] ?? [];
-      return lista.cast>();
+      final data = jsonDecode(res.body) as Map<String, dynamic>;
+      final lista = data['player'];
+      if (lista is List) {
+        return lista
+            .whereType<Map>()
+            .map((item) => Map<String, dynamic>.from(item))
+            .toList();
+      }
     }
+
     return [];
   }
 }
